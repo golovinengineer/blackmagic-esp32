@@ -15,7 +15,13 @@ void led_set_red(uint8_t value);
 void led_set_green(uint8_t value);
 void led_set_blue(uint8_t value);
 
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+#define PLATFORM_IDENT "ESP32-S3"
+#elif defined(CONFIG_IDF_TARGET_ESP32C5)
 #define PLATFORM_IDENT "ESP32-C5"
+#else
+#define PLATFORM_IDENT "ESP32"
+#endif
 
 #define NO_USB_PLEASE
 
@@ -42,7 +48,7 @@ void led_set_blue(uint8_t value);
 #undef PLATFORM_HAS_TRACESWO
 #define TRACESWO_PIN 18
 
-// ON ESP32 we dont have the PORTS, this is dummy value until code is corrected
+// ON ESP32 we don't have the PORTS, this is a dummy value until code is corrected
 #define SWCLK_PORT (0)
 #define SWCLK_PIN (24)
 #define SWDIO_PIN (23)

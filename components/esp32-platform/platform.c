@@ -25,38 +25,30 @@ void __attribute__((always_inline)) platform_swdio_mode_float(void)
 
 void __attribute__((always_inline)) platform_swdio_mode_drive(void)
 {
-    GPIO.enable_w1ts.val = (0x1 << SWDIO_PIN);
+    gpio_ll_output_enable(&GPIO, SWDIO_PIN);
     esp_rom_gpio_connect_out_signal(SWDIO_PIN, SIG_GPIO_OUT_IDX, false, false);
-    GPIO.enable_w1ts.val = (0x1 << SWCLK_PIN);
+    gpio_ll_output_enable(&GPIO, SWCLK_PIN);
     esp_rom_gpio_connect_out_signal(SWCLK_PIN, SIG_GPIO_OUT_IDX, false, false);
 }
 
 void __attribute__((always_inline)) platform_gpio_set_level(int32_t gpio_num, uint32_t value)
 {
-    if (value)
-    {
-        GPIO.out_w1ts.val = (1 << gpio_num);
-    }
-    else
-    {
-        GPIO.out_w1tc.val = (1 << gpio_num);
-    }
+    gpio_ll_set_level(&GPIO, gpio_num, value);
 }
 
 void __attribute__((always_inline)) platform_gpio_set(int32_t gpio_num)
 {
-    GPIO.out_w1ts.val = (1 << gpio_num);
+    gpio_ll_set_level(&GPIO, gpio_num, 1);
 }
 
 void __attribute__((always_inline)) platform_gpio_clear(int32_t gpio_num)
 {
-    GPIO.out_w1tc.val = (1 << gpio_num);
+    gpio_ll_set_level(&GPIO, gpio_num, 0);
 }
 
 int __attribute__((always_inline)) platform_gpio_get_level(int32_t gpio_num)
 {
-    int level = (GPIO.in.val >> gpio_num) & 0x1;
-    return level;
+    return gpio_ll_get_level(&GPIO, gpio_num);
 }
 
 // init platform
