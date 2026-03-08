@@ -9,6 +9,7 @@
 #include <esp_wifi.h>
 #include <freertos/event_groups.h>
 #include <string.h>
+#include <sys/param.h>
 #include <lwip/apps/netbiosns.h>
 #include <mdns.h>
 #include "nvs-config.h"
